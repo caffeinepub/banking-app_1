@@ -1,0 +1,21 @@
+{
+  "frontend/src/index.css": "Global styles with warm, friendly OKLCH color palette featuring oranges and ambers, custom success/warning utilities, and smooth animations for a welcoming banking interface.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with Inter font family, warm color tokens, custom shadows (warm, warm-lg), and fade-in animation for polished UI transitions.",
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, theme provider, profile setup modal integration, and toast notifications for the banking app.",
+  "frontend/src/hooks/useUserProfile.ts": "Custom React Query hooks for fetching and saving user profiles with proper actor dependency handling to prevent modal flash.",
+  "frontend/src/hooks/useAccount.ts": "Custom React Query hooks for account operations including fetching account details, creating accounts, and depositing funds with automatic cache invalidation.",
+  "frontend/src/hooks/useTransactions.ts": "Custom React Query hook for fetching account transactions with proper actor and account number validation.",
+  "frontend/src/hooks/useTransfer.ts": "Custom React Query mutation hook for transferring money between accounts with automatic cache invalidation for accounts and transactions.",
+  "frontend/src/components/Layout.tsx": "Main layout component with responsive navigation header featuring bank logo, navigation links, login button, mobile menu, and branded footer with caffeine.ai attribution.",
+  "frontend/src/components/LoginButton.tsx": "Authentication button component using Internet Identity with loading states and proper logout handling that clears the query cache.",
+  "frontend/src/components/ProfileSetupModal.tsx": "Modal dialog for first-time user profile setup that prompts authenticated users without profiles to enter their name.",
+  "frontend/src/components/AccountCard.tsx": "Card component displaying account overview with balance, account number, and account type using proper enum type checking for AccountType.",
+  "frontend/src/components/RecentActivityCard.tsx": "Card component showing the 5 most recent transactions with icons, color-coded amounts using proper enum type checking for TransactionType.",
+  "frontend/src/components/TransactionRow.tsx": "Table row component for displaying individual transactions with type icons and color-coded amounts using proper enum type checking for TransactionType.",
+  "frontend/src/components/TransferForm.tsx": "Form component for money transfers with validation for recipient account, amount, description, and real-time balance checking.",
+  "frontend/src/components/TransferConfirmationDialog.tsx": "Confirmation dialog displaying transfer details (from/to accounts, amount, description) before finalizing the transaction.",
+  "frontend/src/components/CreateAccountPrompt.tsx": "Welcome screen component prompting new users to create their first checking or savings account with feature highlights.",
+  "frontend/src/pages/Dashboard.tsx": "Dashboard page displaying hero banner, account overview, and recent activity with authentication checks and account creation flow.",
+  "frontend/src/pages/TransactionHistory.tsx": "Transaction history page displaying all transactions in a sortable table with authentication checks and empty state handling.",
+  "frontend/src/pages/Transfer.tsx": "Transfer page with form, confirmation dialog, and success state for securely sending money between accounts with authentication checks."
+}

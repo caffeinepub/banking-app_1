@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 1rem;
+        /* Warm, friendly color palette */
+        --background: 0.98 0.01 60;
+        --foreground: 0.25 0.02 40;
+        --card: 1 0 0;
+        --card-foreground: 0.25 0.02 40;
+        --popover: 1 0 0;
+        --popover-foreground: 0.25 0.02 40;
+        /* Warm orange primary */
+        --primary: 0.65 0.18 45;
+        --primary-foreground: 1 0 0;
+        /* Warm peach secondary */
+        --secondary: 0.95 0.04 55;
+        --secondary-foreground: 0.35 0.02 40;
+        --muted: 0.96 0.02 60;
+        --muted-foreground: 0.55 0.02 40;
+        /* Warm amber accent */
+        --accent: 0.88 0.12 70;
+        --accent-foreground: 0.35 0.02 40;
+        /* Soft red for destructive */
+        --destructive: 0.60 0.20 25;
+        --destructive-foreground: 1 0 0;
+        --border: 0.92 0.02 60;
+        --input: 0.92 0.02 60;
+        --ring: 0.65 0.18 45;
+        /* Success green */
+        --success: 0.65 0.15 145;
+        --success-foreground: 1 0 0;
+        /* Warning amber */
+        --warning: 0.75 0.15 65;
+        --warning-foreground: 0.25 0.02 40;
+        --chart-1: 0.65 0.18 45;
+        --chart-2: 0.70 0.15 145;
+        --chart-3: 0.75 0.15 65;
+        --chart-4: 0.60 0.20 25;
+        --chart-5: 0.55 0.12 280;
+        --sidebar: 1 0 0;
+        --sidebar-foreground: 0.25 0.02 40;
+        --sidebar-primary: 0.65 0.18 45;
+        --sidebar-primary-foreground: 1 0 0;
+        --sidebar-accent: 0.95 0.04 55;
+        --sidebar-accent-foreground: 0.35 0.02 40;
+        --sidebar-border: 0.92 0.02 60;
+        --sidebar-ring: 0.65 0.18 45;
+    }
+
+    .dark {
+        --background: 0.18 0.02 40;
+        --foreground: 0.95 0.01 60;
+        --card: 0.22 0.02 40;
+        --card-foreground: 0.95 0.01 60;
+        --popover: 0.20 0.02 40;
+        --popover-foreground: 0.95 0.01 60;
+        /* Warm orange primary for dark mode */
+        --primary: 0.70 0.18 50;
+        --primary-foreground: 0.15 0.02 40;
+        --secondary: 0.28 0.03 45;
+        --secondary-foreground: 0.95 0.01 60;
+        --muted: 0.28 0.02 45;
+        --muted-foreground: 0.70 0.02 60;
+        --accent: 0.35 0.05 50;
+        --accent-foreground: 0.95 0.01 60;
+        --destructive: 0.55 0.22 25;
+        --destructive-foreground: 0.95 0.01 60;
+        --border: 0.30 0.02 40;
+        --input: 0.30 0.02 40;
+        --ring: 0.70 0.18 50;
+        --success: 0.60 0.15 145;
+        --success-foreground: 0.95 0.01 60;
+        --warning: 0.70 0.15 65;
+        --warning-foreground: 0.15 0.02 40;
+        --chart-1: 0.70 0.18 50;
+        --chart-2: 0.60 0.15 145;
+        --chart-3: 0.70 0.15 65;
+        --chart-4: 0.55 0.22 25;
+        --chart-5: 0.60 0.12 280;
+        --sidebar: 0.22 0.02 40;
+        --sidebar-foreground: 0.95 0.01 60;
+        --sidebar-primary: 0.70 0.18 50;
+        --sidebar-primary-foreground: 0.15 0.02 40;
+        --sidebar-accent: 0.28 0.03 45;
+        --sidebar-accent-foreground: 0.95 0.01 60;
+        --sidebar-border: 0.30 0.02 40;
+        --sidebar-ring: 0.70 0.18 50;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    }
+}
+
+@layer utilities {
+    .text-success {
+        color: oklch(var(--success));
+    }
+    .text-warning {
+        color: oklch(var(--warning));
+    }
+    .bg-success {
+        background-color: oklch(var(--success));
+    }
+    .bg-warning {
+        background-color: oklch(var(--warning));
+    }
+}

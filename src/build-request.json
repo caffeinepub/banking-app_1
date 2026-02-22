@@ -1,0 +1,144 @@
+{
+  "kind": "build_request",
+  "title": "Build comprehensive banking app with friendly interface",
+  "projectName": "Friendly Bank",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend account management system that stores user account balances, account numbers, and account types (checking, savings). Each user should be able to view their account details.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores account balance, account number, and account type",
+        "Users can retrieve their account information",
+        "Account data persists across canister upgrades"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a transaction history system in the backend that records all account activities including deposits, withdrawals, and transfers with timestamps, amounts, and descriptions.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores transaction records with timestamp, amount, type, and description",
+        "Users can retrieve their transaction history",
+        "Transactions are listed in chronological order"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create a money transfer system in the backend that allows users to transfer funds between accounts, validates sufficient balance, and updates both sender and receiver account balances atomically.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can initiate transfers to other accounts",
+        "System validates sufficient balance before transfer",
+        "Both accounts are updated atomically",
+        "Transfer creates transaction records for both parties"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build an account overview dashboard page that displays the user's current balance, account number, account type, and a summary of recent activity in a card-based layout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard shows current account balance prominently",
+        "Account number and type are displayed",
+        "Recent transactions summary is visible",
+        "Layout uses cards for organized information display"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create a transaction history page that displays all user transactions in a table or list format, showing date, description, amount, and transaction type with color coding for deposits (green) and withdrawals/transfers (red).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All transactions are displayed in a clear list or table",
+        "Each transaction shows date, description, amount, and type",
+        "Deposits are color-coded green",
+        "Withdrawals and transfers are color-coded red",
+        "Transactions are sorted by date (newest first)"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build a money transfer interface with a form that allows users to input recipient account number, transfer amount, and optional description, with real-time balance validation and confirmation dialog.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form includes fields for recipient account, amount, and description",
+        "System validates sufficient balance before submission",
+        "Confirmation dialog shows transfer details before finalizing",
+        "Success message displays after successful transfer",
+        "Error messages display for invalid inputs or insufficient funds"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Design a warm, approachable visual theme for the banking app using soft rounded corners, friendly color palette with warm accent colors (avoid blue and purple unless necessary), clear typography with good readability, and generous whitespace. The design should feel trustworthy yet welcoming, with smooth transitions and intuitive navigation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI uses soft rounded corners throughout",
+        "Color palette includes warm, friendly tones",
+        "Typography is clear and highly readable",
+        "Layout includes generous whitespace",
+        "Navigation is intuitive and accessible",
+        "Transitions and interactions feel smooth"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use Motoko for all backend logic in a single actor",
+    "Use React with TypeScript for frontend",
+    "Style with Tailwind CSS",
+    "Do not modify immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui"
+  ],
+  "nonGoals": [
+    "Integration with external banking APIs",
+    "Credit card management features",
+    "Loan application system",
+    "Investment portfolio tracking",
+    "Bill payment integration",
+    "Mobile app development",
+    "Multi-currency support"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Friendly bank logo with warm colors and modern design (bank-logo.dim_200x200.png)",
+      "Welcoming hero banner image for dashboard with abstract financial graphics (hero-banner.dim_1200x400.png)"
+    ],
+    "edits": []
+  }
+}

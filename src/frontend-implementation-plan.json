@@ -1,0 +1,161 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Friendly Bank Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-4",
+      "summary": "Build account overview dashboard page with balance, account details, and recent activity",
+      "acceptanceCriteria": [
+        "Dashboard shows current account balance prominently",
+        "Account number and type are displayed",
+        "Recent transactions summary is visible",
+        "Layout uses cards for organized information display"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useAccount.ts",
+          "operation": "create",
+          "description": "Create custom hook to fetch account data using the getAccount backend capability. Returns account balance, account number, account type, and loading states."
+        },
+        {
+          "path": "frontend/src/hooks/useTransactions.ts",
+          "operation": "create",
+          "description": "Create custom hook to fetch transaction history using the getAccountTransactions backend capability. Returns transactions array and loading states."
+        },
+        {
+          "path": "frontend/src/components/AccountCard.tsx",
+          "operation": "create",
+          "description": "Create reusable card component to display account information including balance, account number, and account type with friendly styling."
+        },
+        {
+          "path": "frontend/src/components/RecentActivityCard.tsx",
+          "operation": "create",
+          "description": "Create card component to display a summary of recent transactions (limited to 5 most recent) with transaction type, amount, and date."
+        },
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "create",
+          "description": "Create dashboard page that uses useAccount and useTransactions hooks to display AccountCard and RecentActivityCard. Include the generated hero-banner.dim_1200x400.png at frontend/public/assets/generated/hero-banner.dim_1200x400.png as a welcoming banner. Requires user authentication via the authorization component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create transaction history page displaying all transactions with color coding",
+      "acceptanceCriteria": [
+        "All transactions are displayed in a clear list or table",
+        "Each transaction shows date, description, amount, and type",
+        "Deposits are color-coded green",
+        "Withdrawals and transfers are color-coded red",
+        "Transactions are sorted by date (newest first)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/TransactionRow.tsx",
+          "operation": "create",
+          "description": "Create transaction row component that displays date, description, amount, and type. Apply green color for deposits and red color for withdrawals/transfers using Tailwind CSS classes."
+        },
+        {
+          "path": "frontend/src/pages/TransactionHistory.tsx",
+          "operation": "create",
+          "description": "Create transaction history page that uses useTransactions hook to fetch and display all transactions in a table or list format. Sort transactions by timestamp (newest first). Requires user authentication via the authorization component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build money transfer interface with form validation and confirmation",
+      "acceptanceCriteria": [
+        "Form includes fields for recipient account, amount, and description",
+        "System validates sufficient balance before submission",
+        "Confirmation dialog shows transfer details before finalizing",
+        "Success message displays after successful transfer",
+        "Error messages display for invalid inputs or insufficient funds"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useTransfer.ts",
+          "operation": "create",
+          "description": "Create custom hook to handle money transfer using the transfer backend capability. Include balance validation logic and return mutation states for form handling."
+        },
+        {
+          "path": "frontend/src/components/TransferConfirmationDialog.tsx",
+          "operation": "create",
+          "description": "Create confirmation dialog component that displays transfer details (recipient account, amount, description) before finalizing the transaction. Use shadcn/ui Dialog component. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/TransferForm.tsx",
+          "operation": "create",
+          "description": "Create transfer form component with fields for recipient account number, amount, and optional description. Include real-time balance validation against current account balance. Use shadcn/ui Form components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Transfer.tsx",
+          "operation": "create",
+          "description": "Create transfer page that renders TransferForm and TransferConfirmationDialog. Display success/error messages using shadcn/ui Toast component. Requires user authentication via the authorization component. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Design warm, approachable visual theme with friendly colors and smooth interactions",
+      "acceptanceCriteria": [
+        "UI uses soft rounded corners throughout",
+        "Color palette includes warm, friendly tones",
+        "Typography is clear and highly readable",
+        "Layout includes generous whitespace",
+        "Navigation is intuitive and accessible",
+        "Transitions and interactions feel smooth"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind configuration to include warm color palette (oranges, yellows, warm grays) while avoiding blue and purple. Configure border radius for soft rounded corners. Set up smooth transition utilities."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define global CSS custom properties for warm theme colors, typography scale with readable font sizes, and generous spacing utilities. Apply smooth transitions to interactive elements."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create main layout component with navigation header that includes the generated bank-logo.dim_200x200.png from frontend/public/assets/generated/bank-logo.dim_200x200.png, navigation links to Dashboard, Transaction History, and Transfer pages, and a login button. Apply warm styling and generous whitespace. Use the authorization component's login functionality. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap application with Layout component. Set up routing for Dashboard, TransactionHistory, and Transfer pages. Add ProfileSetupModal to handle first-time user profile setup. Ensure all routes require authentication using the authorization component. Clear query cache on logout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Integrate authentication system with user profile setup and access control",
+      "acceptanceCriteria": [],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create custom hook using getCallerUserProfile backend capability to fetch the current user's profile. Follow the authorization component pattern to prevent profile setup modal flash by properly handling actor dependency states."
+        },
+        {
+          "path": "frontend/src/hooks/useSaveCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create custom hook using saveCallerUserProfile backend capability to save user profile with name on first login."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create modal component that prompts first-time users to enter their name. Use shadcn/ui Dialog component. Display only when user is authenticated but has no profile. Use the authorization component to handle profile setup flow. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create login/logout button component using the authorization component's useInternetIdentity hook. Handle login, logout, and clear cached data on logout. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}
